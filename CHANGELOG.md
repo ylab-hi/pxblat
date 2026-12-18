@@ -2,6 +2,25 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.3.1] - 2026-12-18
+
+Maintenance release: no changes to the library code or its API — dependency updates and CI fixes only.
+
+### Continuous Integration
+
+- Python 3.9 tests run on `ubuntu-24.04`: the `ubuntu-latest` image (Ubuntu 26.04) has no Python 3.9 build. Python 3.9 on macOS is dropped: the macos-26 image's pipx/Python 3.15 stack resolves a `packaging` 26.x whose `tags.py` uses 3.10+ syntax that poetry's tag probe cannot parse under a 3.9 target environment.
+- `constraints.txt` pins pip to 26.3.1: pipx on macos-26 enforces a 26.2.2 floor for its shared libraries, and the previous pin (26.1.1) made that auto-upgrade unresolvable, failing `Install Poetry` on every macOS job.
+- The release workflow publishes to TestPyPI on push events only: on dependabot PRs repository secrets resolve empty and the trusted-publishing fallback receives no OIDC token, so the job failed on every PR.
+- The pr-agent workflow skips when `OPENAI_KEY` is not configured instead of failing.
+
+### Dependencies
+
+Dependabot updates across the dependency sets (~100 PRs), including `urllib3` 2.3.0 → 2.8.1, `pyyaml` 6.0.3 → 6.0.5, `idna` 3.11 → 3.22, `certifi` 2025.11.12 → 2026.11.20, `click` 8.1.8 → 8.5.1, `typer` 0.15.4 → 0.23.2, `anyio` 4.11.0 → 4.16.0, `loguru` 0.7.3 → 0.8.0, `requests` 2.32.5 → 2.34.2, `ruff` 0.16.8 → 0.17.7, `py-spy` 0.4.2 → 0.4.4, `nox` 2024.10.9 → 2026.4.10, `sphinx-immaterial` 0.13.9 → 0.13.12, `myst-parser` 5.1.0 → 5.2.0, `docutils` 0.21.2 → 0.23.1, `babel` 2.17.0 → 2.19.0, `pygments` 2.19.2 → 2.21.0, and GitHub Actions (`pypa/cibuildwheel` 4.1.0 → 4.4.0, `crazy-max/ghaction-github-labeler` 6.0.0 → 7.0.0, `release-drafter/release-drafter` 7.4.0 → 7.11.0, `pypa/gh-action-pypi-publish` 1.14.0 → 1.14.3, `actions/setup-python` 6 → 7).
+
+### Documentation
+
+- The announcement banner no longer hard-codes a version.
+
 ## [1.3.0] - 2026-09-19
 
 ### Highlights
