@@ -42,13 +42,18 @@ jobs:
           - { python: "3.12", os: "ubuntu-latest", session: "tests" }
           - { python: "3.11", os: "ubuntu-latest", session: "tests" }
           - { python: "3.10", os: "ubuntu-latest", session: "tests" }
-          - { python: "3.9", os: "ubuntu-latest", session: "tests" }
+          # Python 3.9 has no Ubuntu 26.04 build (ubuntu-latest); 3.9.25 exists for 24.04.
+          - { python: "3.9", os: "ubuntu-24.04", session: "tests" }
 
           - { python: "3.13", os: "macos-latest", session: "tests" }
           - { python: "3.12", os: "macos-latest", session: "tests" }
           - { python: "3.11", os: "macos-latest", session: "tests" }
           - { python: "3.10", os: "macos-latest", session: "tests" }
-          - { python: "3.9", os: "macos-latest", session: "tests" }
+          # No 3.9 on macOS: the macos-26 image's pipx/Python 3.15 stack
+          # resolves a packaging with 3.10+ syntax (match/case in tags.py)
+          # that poetry's tag probe cannot parse under a 3.9 target env,
+          # and repo constraints do not reach that venv. 3.9 stays covered
+          # on ubuntu-24.04 above.
 
     env:
       NOXSESSION: ${{ matrix.session }}

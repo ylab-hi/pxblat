@@ -11,8 +11,20 @@ jobs:
       contents: write
     name: Run pr agent on every pull request, respond to user comments
     steps:
+      - name: Check for API key
+        id: api_key
+        env:
+          OPENAI_KEY: ${{ secrets.OPENAI_KEY }}
+        run: |
+          if [ -n "$OPENAI_KEY" ]; then
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: PR Agent action step
         id: pragent
+        # The secrets context is not available in if expressions, so
+        # gate the step on the check above; it skips when no key is set.
+        if: ${{ steps.api_key.outputs.configured == 'true' }}
         uses: Codium-ai/pr-agent@main
         env:
           OPENAI_KEY: ${{ secrets.OPENAI_KEY }}

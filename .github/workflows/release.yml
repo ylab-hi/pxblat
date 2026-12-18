@@ -308,7 +308,10 @@ jobs:
   upload_to_test_pypi:
     needs: ["release"]
     runs-on: ubuntu-latest
-    if: "! needs.release.outputs.tag"
+    # On pull_request events TEST_PYPI_TOKEN resolves empty and the
+    # trusted-publishing fallback gets no OIDC token, so only push
+    # events can publish to TestPyPI.
+    if: github.event_name == 'push' && !needs.release.outputs.tag
     steps:
       - uses: actions/download-artifact@v8
         with:
