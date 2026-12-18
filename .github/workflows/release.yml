@@ -217,27 +217,29 @@ jobs:
       matrix:
         include:
           # The macos-14 arm64 runner image was retired 2026-11-02
-          # (actions/runner-images#13518), so the pinned label no longer
-          # gets runners. macos-latest resolves to the current arm64
-          # image; MACOSX_DEPLOYMENT_TARGET below keeps the wheel floor
-          # at macOS 14 regardless of the runner OS.
-          - os: macos-latest
+          # (actions/runner-images#13518). Arm64 wheels bundle the
+          # runner's system OpenSSL, and delocate requires its minimum
+          # version to be <= MACOSX_DEPLOYMENT_TARGET, so the wheel
+          # floor follows the runner OS: pin the oldest supported arm64
+          # image and match its deployment target. Revisit when the
+          # macos-15 image is deprecated (~2027-08).
+          - os: macos-15
             cibw_build: "cp39-*"
             cibw_archs: "arm64"
             artifact_name: "cp39"
-          - os: macos-latest
+          - os: macos-15
             cibw_build: "cp310-*"
             cibw_archs: "arm64"
             artifact_name: "cp310"
-          - os: macos-latest
+          - os: macos-15
             cibw_build: "cp311-*"
             cibw_archs: "arm64"
             artifact_name: "cp311"
-          - os: macos-latest
+          - os: macos-15
             cibw_build: "cp312-*"
             cibw_archs: "arm64"
             artifact_name: "cp312"
-          - os: macos-latest
+          - os: macos-15
             cibw_build: "cp313-*"
             cibw_archs: "arm64"
             artifact_name: "cp313"
@@ -266,7 +268,7 @@ jobs:
           CIBW_BUILD_FRONTEND: pip
           CIBW_BUILD: ${{ matrix.cibw_build }}
           CIBW_ARCHS: ${{ matrix.cibw_archs }}
-          MACOSX_DEPLOYMENT_TARGET: "14.0"
+          MACOSX_DEPLOYMENT_TARGET: "15.0"
 
       - uses: actions/upload-artifact@v7
         with:
