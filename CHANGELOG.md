@@ -12,7 +12,7 @@ Maintenance release: no changes to the library code or its API — dependency up
 - `constraints.txt` pins pip to 26.3.1: pipx on macos-26 enforces a 26.2.2 floor for its shared libraries, and the previous pin (26.1.1) made that auto-upgrade unresolvable, failing `Install Poetry` on every macOS job.
 - The release workflow publishes to TestPyPI on push events only: on dependabot PRs repository secrets resolve empty and the trusted-publishing fallback receives no OIDC token, so the job failed on every PR.
 - The pr-agent workflow skips when `OPENAI_KEY` is not configured instead of failing.
-- macOS arm64 wheels build on `macos-latest`: the `macos-14` runner image was retired 2026-11-02, so the pinned label stopped getting runners. `MACOSX_DEPLOYMENT_TARGET=14.0` is unchanged, so the wheel floor stays macOS 14 arm64 (Intel remains macOS 15).
+- macOS arm64 wheels build on `macos-15` with `MACOSX_DEPLOYMENT_TARGET=15.0`: the `macos-14` runner image was retired 2026-11-02, and the wheels bundle the runner's system OpenSSL, whose minimum version must not exceed the wheel's target — the arm64 floor therefore moves from macOS 14 (1.3.0) to macOS 15. Intel wheels remain macOS 15.
 
 ### Dependencies
 
